@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: merry-crate-free-demo
+    runtime: python
+    plan: free
+    buildCommand: python -m compileall -q .
+    startCommand: python server.py
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: MERRY_COOKIE_SECURE
+        value: "1"
+      - key: MERRY_SETUP_TOKEN
+        generateValue: true
