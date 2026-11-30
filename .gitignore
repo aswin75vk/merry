@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+
+# Live data: NEVER commit a real business database, its journals, or backups of it
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Exports and backups contain customer personal data (names, phones, birthdays, consent)
+merry-crate-*.json
+merry-crate-*.csv
+*backup*.json
+*export*.json
+backups/
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+.session_secret
+secrets/
+
+# Customer uploads
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Editor / OS / temp
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp

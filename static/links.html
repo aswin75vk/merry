@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Campaign link builder</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px;background:#fff8e9;color:#26352c}h1{color:#0b4d34}label{display:block;font-weight:700;margin-top:14px}input{width:100%;padding:12px;border:1px solid #eadfce;border-radius:12px;font:inherit}button{margin-top:10px;padding:10px 16px;border:0;border-radius:99px;background:#d91f32;color:#fff;font-weight:700;cursor:pointer}.row{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #eadfce;border-radius:12px;padding:10px;margin-top:8px}.row b{min-width:110px}.row code{flex:1;word-break:break-all;font-size:12px}.row button{margin:0;padding:7px 12px}p{color:#6d796f;font-size:13px}</style></head><body>
+<h1>Campaign link builder</h1><p>Use a different link for every reel, ad and post. Each lead and order then shows its source in the owner dashboard, so you can see what actually sold.</p>
+<label for="u">Storefront address</label><input id="u" value="http://localhost:8000/">
+<label for="c">Campaign name</label><input id="c" value="christmas2026">
+<button id="go">Make links</button><div id="out"></div>
+<script>
+const esc=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const S=['reel-cakes','reel-gifts','reel-events','ad-local','whatsapp-status','instagram-bio','corporate-email','shop-qr'];
+const go=()=>{const b=document.getElementById('u').value.trim().replace(/\/?$/,'/'),c=encodeURIComponent(document.getElementById('c').value.trim());
+document.getElementById('out').innerHTML=S.map(s=>{const l=b+'?src='+s+'&campaign='+c;return '<div class="row"><b>'+esc(s)+'</b><code>'+esc(l)+'</code><button data-l="'+esc(l)+'">Copy</button></div>'}).join('')};
+document.getElementById('go').onclick=go;go();
+document.getElementById('out').onclick=e=>{const l=e.target.dataset&&e.target.dataset.l;if(l){navigator.clipboard.writeText(l);e.target.textContent='Copied'}};
+</script></body></html>

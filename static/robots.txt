@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Disallow: /links.html
+Disallow: /owner
+Disallow: /owner.html

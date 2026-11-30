@@ -1,0 +1,76 @@
+/* Luxe layer: loads after premium.css. Claret, champagne, porcelain. */
+:root{--red:#5b1a2c;--red2:#3d0f1d;--green:#1f3b2f;--green2:#16241e;--cream:#f6f1ec;--gold:#c9a96a;--ink:#24161a;--muted:#7a6a6c;--line:#e3d8d0}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.55}
+h1,h2,h3,.price,.brand,.count b{font-family:"Bodoni Moda","Didot",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.topbar{background:var(--red2);color:#e8d8b8;letter-spacing:.02em;font-size:13px}
+.marquee{background:var(--green2);color:#d9c08c;border-color:#c9a96a33}.marquee div{font-weight:500;font-size:13px}
+.nav{background:#f6f1ecee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{color:var(--red);font-size:22px;font-weight:600}
+.brandmark{border-radius:50%;background:var(--red);box-shadow:none;outline:1px solid var(--gold);outline-offset:3px;font-size:0}
+.brandmark::after{content:"M";font:500 20px "Bodoni Moda",serif;color:#e8d8b8}
+.navlinks a{color:var(--ink);font-weight:500}
+.pill,.btn-light,.btn-outline{border-radius:2px;font-weight:600;letter-spacing:.01em;transition:background .2s,color .2s}
+.pill{background:var(--red);padding:12px 22px}.pill:hover{background:var(--red2)}
+.hero{background:linear-gradient(120deg,#2a0a15 0%,#4a1424 55%,#5b1a2c 100%)}
+.hero-inner{min-height:560px;padding:96px 22px 90px}
+.eyebrow{color:var(--gold);font-weight:500;letter-spacing:.04em;text-transform:none;font-size:14px}
+.hero h1{font-size:clamp(44px,6.2vw,84px);line-height:1.02;letter-spacing:-.025em;font-weight:500;max-width:680px}
+.hero p{color:#e9d9cf;font-size:18px;max-width:470px}
+.btn-light{background:var(--gold);color:#2a0a15}.btn-light:hover{background:#dcc48e}
+.btn-outline{border:1px solid #c9a96a99;color:#f3e6d0}.btn-outline:hover{background:#c9a96a22}
+.orbit,#snow{display:none}
+.gift-stack{font-size:0;filter:none;transform:none;width:min(300px,62vw);aspect-ratio:1;position:relative;background:linear-gradient(145deg,#6d2238,#3d0f1d);box-shadow:0 40px 70px #0006,inset 0 0 0 1px #c9a96a55;animation:float 7s ease-in-out infinite}
+.gift-stack::before,.gift-stack::after{content:"";position:absolute;background:linear-gradient(90deg,#b8964f,#e6cf9a,#b8964f)}
+.gift-stack::before{left:calc(50% - 14px);top:0;bottom:0;width:28px}
+.gift-stack::after{top:calc(50% - 14px);left:0;right:0;height:28px}
+@keyframes float{50%{transform:translateY(-12px)}}
+.count div{border-radius:2px;background:#ffffff0d;border-color:#c9a96a55}.count b{color:var(--gold);font-weight:500}
+.kicker{color:var(--red);font-weight:600;letter-spacing:.02em;text-transform:none;font-size:14px}
+.section-head h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;font-weight:500}
+.sub{color:var(--muted);max-width:56ch}
+.offer{background:#fff;border:1px solid var(--line);border-radius:2px;box-shadow:none;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.offer:hover{transform:translateY(-4px);box-shadow:0 24px 50px #3d0f1d1f}
+.offer-art{font-size:0;height:220px;background:linear-gradient(160deg,#f0e4d6,#dcc7b3);position:relative}
+.offer:nth-child(2) .offer-art{background:linear-gradient(160deg,#cdd8cf,#9fb2a5)}
+.offer:nth-child(3) .offer-art{background:linear-gradient(160deg,#6d2238,#3d0f1d)}
+.tag{font-size:11px;letter-spacing:.06em;background:#fff;color:var(--red);border-radius:2px;font-weight:600}
+.price{color:var(--red);font-size:28px}
+.modal-card,.panel,.stat,.field input,.field select,.field textarea{border-radius:2px}
+.stat{background:#fff;border:1px solid var(--line);box-shadow:none}.stat b{font-family:"Bodoni Moda",serif;font-weight:500;color:var(--red)}
+.data-table th{font-weight:600;color:var(--muted);font-size:12px}.data-table td{border-color:var(--line)}
+.admin-head h2,.admin h2{font-size:34px}
+.whatsapp-float{box-shadow:0 10px 30px #0003}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.gift-stack{animation:none}}
+/* Funnel */
+.path{display:flex;gap:0;margin-top:34px;max-width:640px;border-top:1px solid #c9a96a66}
+.path div{flex:1;padding:14px 16px 0 0;font-size:14px;color:#e9d9cf;line-height:1.4}
+.path b{display:block;color:var(--gold);font:500 13px "Hanken Grotesk",sans-serif;margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
+.step{background:none;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;padding:26px 22px 8px;text-align:left}
+.step:last-child{border:0}.step b{font:500 40px "Bodoni Moda",serif;color:var(--red);display:block;margin-bottom:10px}
+.step h3{font-size:22px;margin:0 0 6px}.step p{color:var(--muted);font-size:15px;margin:0}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}.path{flex-direction:column}.path div{padding:10px 0;border-bottom:1px solid #c9a96a33}}
+.orderpop{position:fixed;left:20px;bottom:20px;z-index:40;width:min(340px,calc(100% - 40px));background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:20px;box-shadow:0 30px 60px #3d0f1d33;transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.orderpop.on{transform:none}
+.orderpop h3{font-size:22px;margin:0 0 6px}.orderpop p{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.orderpop .row{display:flex;gap:10px;align-items:center}.orderpop .pill{flex:1;text-align:center}
+.orderpop .x{background:none;border:0;color:var(--muted);font-size:14px;padding:8px}
+.owner-only .orderpop,.hide~.orderpop{display:none}
+@media(max-width:640px){.orderpop{left:0;right:0;bottom:0;width:100%;border-left:0;border-right:0}}
+@media(prefers-reduced-motion:reduce){.orderpop{transition:none}}
+/* WhatsApp order button (left) */
+.orderpop{display:none!important}
+.wa-fab{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border-radius:999px;padding:5px 22px 5px 5px;box-shadow:0 12px 34px #24161a2e,0 0 0 1px var(--line);transition:transform .25s,box-shadow .25s}
+.wa-fab:hover{transform:translateY(-3px);box-shadow:0 18px 40px #24161a3a,0 0 0 1px #25d366}
+.wa-fab i{position:relative;width:52px;height:52px;border-radius:50%;background:#25d366;display:grid;place-items:center;flex:none;margin-right:12px}
+.wa-fab i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:waring 2.4s ease-out infinite}
+@keyframes waring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+.wa-fab span{display:flex;flex-direction:column;line-height:1.15}
+.wa-fab b{font:600 16px "Hanken Grotesk",sans-serif;letter-spacing:.005em}
+.wa-fab small{font-size:12px;color:var(--muted);margin-top:2px}
+.owner-only .wa-fab,.hide~.wa-fab{display:none!important}
+@media(max-width:560px){.wa-fab{left:12px;bottom:12px;padding-right:18px}.wa-fab i{width:46px;height:46px;margin-right:10px}.wa-fab b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.wa-fab i::after{animation:none}.wa-fab{transition:none}}
+.couponbar{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:1100px;margin:28px auto 0;padding:20px 26px;border:1px solid var(--gold);background:#fffaf1}
+.couponbar b{font:500 22px "Bodoni Moda",serif;display:block;color:var(--red)}.couponbar span{color:var(--muted);font-size:14px}
