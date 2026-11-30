@@ -564,6 +564,20 @@ class Handler(SimpleHTTPRequestHandler):
                 self.rl_clear(k_user)
                 token=secrets.token_urlsafe(32); c.execute('INSERT INTO sessions VALUES(?,?,?,?)',(hashlib.sha256(token.encode()).hexdigest(),a['id'],(messaging.now_dt().replace(tzinfo=None)+timedelta(hours=12)).isoformat(timespec='seconds'),now()))
             return send(self,200,{'ok':True},{'Set-Cookie':f'mc_session={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200'+('; Secure' if (COOKIE_SECURE or self.https_trusted()) else '')})
+        if p=='/api/admin/reset-password':
+            # Temporary recovery route: requires both a deployment toggle and the private setup token.
+            if os.environ.get('MERRY_PASSWORD_RESET_ENABLED')!='1': return send(self,404,{'error':'Password recovery is disabled.'})
+            with connect() as c:
+                if c.execute("SELECT value FROM settings WHERE key='password_reset_used'").fetchone(): return send(self,403,{'error':'Recovery has already been used. Disable the recovery environment variable.'})
+            if not os.environ.get('MERRY_SETUP_TOKEN') or not hmac.compare_digest(clean(d.get('setup_token'),200),os.environ['MERRY_SETUP_TOKEN']): return send(self,403,{'error':'Invalid recovery token.'})
+            username=clean(d.get('username'),80); password=clean(d.get('password'),200)
+            if not re.fullmatch(r'[A-Za-z0-9_.-]{3,80}',username) or len(password)<12: return send(self,400,{'error':'Username must be 3+ characters; password must be at least 12 characters.'})
+            with connect() as c:
+                a=c.execute('SELECT id FROM admins WHERE username=?',(username,)).fetchone()
+                if not a: return send(self,404,{'error':'Administrator not found.'})
+                c.execute('UPDATE admins SET password_hash=? WHERE username=?',(pw_hash(password),username))
+                c.execute("INSERT INTO settings(key,value) VALUES('password_reset_used','1') ON CONFLICT(key) DO UPDATE SET value='1'")
+            return send(self,200,{'ok':True,'message':'Password changed. Disable MERRY_PASSWORD_RESET_ENABLED now.'})
         if p=='/api/admin/setup':
             if not os.environ.get('MERRY_SETUP_TOKEN') or not hmac.compare_digest(clean(d.get('setup_token'),200),os.environ['MERRY_SETUP_TOKEN']): return send(self,403,{'error':'Set MERRY_SETUP_TOKEN in your environment before first-admin setup.'})
             username=clean(d.get('username'),80); password=clean(d.get('password'),200)
